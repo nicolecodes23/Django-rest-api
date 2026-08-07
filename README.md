@@ -1,5 +1,4 @@
 # CM3035 - Advanced Web Development Midterm (RESTful Web Application )
-UOL ID: 230655876
 
 ### How to run the application 
 1. Unzip the submitted archive
