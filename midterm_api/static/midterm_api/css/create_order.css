@@ -1,0 +1,112 @@
+/* Order created design */
+.card.success {
+    padding: 1rem;
+    font-size: 1.5rem;
+    border: 5px solid darkgreen ;       
+    background: #f6fffa;                
+}
+
+.card.success h3 {
+    color: darkgreen;                     
+}
+
+   /* Instructional text */
+.instruction {
+    margin: 16px 0 20px;
+    font-size: 0.95rem;
+    color: #374151;
+}
+
+/* PATCH endpoint URL */
+.instruction code {
+    display: block;          
+    margin-top: 10px;      
+    padding: 0;           
+    background: none;     
+    font-size: 0.9rem;
+    color: #111827;
+}
+
+.hint {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin: 6px 0;
+}
+
+   /* Step-by-step layout for testing PATCH */
+.steps {
+    padding-left: 18px;
+    margin-top: 10px;
+}
+
+.steps li {
+    margin-bottom: 18px;
+}
+
+.rules {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: #374151;
+}
+
+.rules ul {
+    margin-top: 6px;
+}
+
+.json-box {
+    background: #f5f5f7;                
+    color: #1f2937;                   
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    overflow: auto;
+    max-height: 320px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+code {
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 12px;
+}
+
+.checkbox-row input[type="checkbox"] {
+    width: auto;       
+    margin: 0;
+}
+
+.checkbox-row label {
+    margin: 0;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: 2px solid #2563eb;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+    color: #2563eb;
+    border: 2px solid #2563eb;
+}
+

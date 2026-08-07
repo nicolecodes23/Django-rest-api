@@ -1,0 +1,60 @@
+{% extends "midterm_api/base.html" %}
+{% load static %}
+
+{% block title %}Cancel Order{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'midterm_api/css/cancel_order.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-left">
+    <div class="card">
+        <h2>Cancel Order (HTML Form)</h2>
+
+        {% if error_message %}
+        <div class="card error">
+            <h3>Cannot Cancel Order</h3>
+            <p class="hint">{{ error_message }}</p>
+
+            <h4>Rule Enforced</h4>
+            <ul class="rules">
+                <li>An order cannot be cancelled if it has already been delivered</li>
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if result_pretty %}
+        <div class="card success">
+            <h3>Order Cancelled Successfully</h3>
+
+            <p class="instruction">
+                The order has been marked as cancelled with the reason provided.
+            </p>
+
+            <h4>Updated Order (Response)</h4>
+            <pre class="json-box">{{ result_pretty }}</pre>
+        </div>
+        <hr>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <h3>Order</h3>
+            {{ form.order_id.label_tag }}<br>
+            {{ form.order_id }}<br>
+            {{ form.order_id.errors }}
+
+            <h3>Cancellation</h3>
+            {{ form.cancel_reason.label_tag }}<br>
+            {{ form.cancel_reason }}<br>
+            {{ form.cancel_reason.errors }}
+
+            <br>
+            <button type="submit">Cancel Order</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CM3035 AWD CW1{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'midterm_api/css/base.css' %}">
+    <!-- page-specific CSS hook -->
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <header>
+        <h1>CM3035 - Advanced Web Development (Midterm)</h1>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>Student UOL ID: 23065587</p>
+    </footer>
+</body>
+
+</html>

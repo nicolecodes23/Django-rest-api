@@ -1,0 +1,82 @@
+/* Page layout: left for endpoints list; right for system info  */
+.layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 1200px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Each card styling  */
+.card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+
+.card h2 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+}
+
+.card p {
+    font-size: 1.1rem;
+}
+
+/* Endpoint title */
+.ep-title {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.muted {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* to distinguish endpoint type */
+.pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f3f4f6;
+    font-size: 0.85rem;
+    border: 1px solid #e5e7eb;
+}
+
+ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+li {
+    margin: 8px 0;
+}
+
+code {
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 1.1rem;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+

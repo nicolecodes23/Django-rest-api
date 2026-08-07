@@ -1,0 +1,119 @@
+{% extends "midterm_api/base.html" %}
+{% load static %}
+
+{% block title %}CM3035 Homepage{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'midterm_api/css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="layout">
+
+    <!-- LEFT: Endpoint Hyperlinks  -->
+    <section>
+        {% for ep in endpoints %}
+        <div class="card">
+            <div class="ep-title">
+                <h2 style="margin:0;">{{ ep.name }}</h2>
+                <span class="pill">{{ ep.method }}</span>
+            </div>
+
+            <p class="muted">{{ ep.desc }}</p>
+
+            <p>
+                Link: <a href="{{ ep.url }}"><code>{{ ep.url }}</code></a>
+            </p>
+
+            {% if ep.example_url %}
+            <p class="muted" style="margin-top: 10px; margin-bottom: 6px;">
+                Example:
+            </p>
+            <p>
+                <a href="{{ ep.example_url }}"><code>{{ ep.example_url }}</code></a>
+            </p>
+            {% endif %}
+
+            {% if ep.note %}
+            <p class="muted"><b>Note:</b> {{ ep.note }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+
+    <!-- RIGHT: System Information  -->
+    <aside>
+
+        <div class="card">
+            <h2>System Information</h2>
+            <ul>
+                <li>Python: <code>{{ python_version }}</code></li>
+                <li>Django: <code>{{ django_version }}</code></li>
+                <li>Django REST framework: <code>{{ drf_version }}</code></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Packages Used</h2>
+            <ul>
+                {% for pkg in packages_used %}
+                <li><code>{{ pkg }}</code></li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Admin Login</h2>
+            <p>
+                Username: <code>{{ admin_username }}</code><br>
+                Password: <code>{{ admin_password }}</code>
+            </p>
+            <p><a href="/admin/">Go to Django Admin</a></p>
+        </div>
+
+        <div class="card">
+            <h2>Run & Testing Instructions</h2>
+
+            <ol>
+                <li>
+                    <b>Create & activate a virtual environment</b><br>
+                    <code>python -m venv venv</code><br>
+                    <code>source venv/bin/activate</code> <span class="muted">(macOS/Linux)</span><br>
+                    <code>venv\Scripts\activate</code> <span class="muted">(Windows)</span>
+                </li>
+
+                <li>
+                    <b>Install dependencies</b><br>
+                    <code>pip install -r requirements.txt</code>
+                </li>
+
+                <li>
+                    <b>Run migrations (SQLite)</b><br>
+                    <code>python manage.py migrate</code>
+                </li>
+
+                <li>
+                    <b>Bulk load dataset</b><br>
+                    <code>python manage.py load_delivery_data --path delivery_data_with_restaurants.csv</code>
+                </li>
+
+                <li>
+                    <b>Start the server</b><br>
+                    <code>python manage.py runserver</code><br>
+                    <span class="muted">Open:</span> <code>http://127.0.0.1:8000/</code>
+                </li>
+
+                <li>
+                    <b>Run unit tests</b><br>
+                    <code>python manage.py test</code>
+                </li>
+            </ol>
+
+        </div>
+
+
+    </aside>
+
+</div>
+
+{% endblock %}

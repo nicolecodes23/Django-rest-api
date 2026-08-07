@@ -1,0 +1,79 @@
+/* order cancelled successfully design  */
+.card.success {
+    padding: 1rem;
+    border: 4px solid darkgreen;
+    font-size: 1.5rem;
+    background: #f6fffa;
+}
+
+.card.success h3 {
+    color: darkgreen;
+}
+
+/* order failed to cancel */
+.card.error {
+    padding: 1rem;
+    border: 3px solid #ef4444;
+    background: #fff5f5;
+    font-size: 1.5rem;
+}
+
+.card.error h3 {
+    color: #b91c1c;
+}
+
+.instruction {
+    margin: 14px 0;
+    font-size: 0.95rem;
+    color: #374151;
+}
+
+.hint {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+
+/* rules list */
+.rules {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: #374151;
+}
+
+.json-box {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-top: 8px;
+    color: #1f2937;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+code {
+    background: none;
+    padding: 0;
+    font-size: 0.9rem;
+    color: #2563eb;
+}
+
+/* cancel button */
+button {
+    background: #dc2626;
+    color: white;
+    border: 2px solid #b91c1c;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+button:hover {
+    color: #b91c1c;
+    border: 2px solid #b91c1c;
+    background: white;
+}

@@ -1,0 +1,118 @@
+{% extends "midterm_api/base.html" %}
+{% load static %}
+
+{% block title %}Create Order{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'midterm_api/css/create_order.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-left">
+    <div class="card">
+        <h2>Create Order (HTML Form)</h2>
+
+        {% if created_order_pretty %}
+        <div class="card success">
+            <h3>Order Created Successfully</h3>
+
+            {% if patch_url %}
+            <p class="instruction">
+                <strong>PATCH Endpoint (copy to URL for testing):</strong><br>
+                <code>{{ patch_url }}</code>
+            </p>
+            {% endif %}
+
+            <h4>Created Order (Response)</h4>
+            <pre class="json-box">{{ created_order_pretty }}</pre>
+
+            <hr>
+
+            <h4>Next Steps — Test Patch Endpoint</h4>
+
+            <ol class="steps">
+                <li>
+                    <strong>Step 1: Mark delivery as picked up</strong>
+                    <p class="hint">
+                        Copy and paste this json to update the delivery status to <code>picked_up</code>.
+                    </p>
+                    <pre class="json-box">{
+    "status": "picked_up"
+    }</pre>
+                </li>
+
+                <li>
+                    <strong>Step 2: Mark delivery as delivered</strong>
+                    <p class="hint">
+                        When status is <code>delivered</code>, <code>delivery_time</code> is required.
+                    </p>
+                    <pre class="json-box">{
+    "status": "delivered",
+    "delivery_time": "2025-03-04T01:10:00Z"
+    }</pre>
+                </li>
+            </ol>
+
+            <h4>Business Rules Enforced</h4>
+            <ul class="rules">
+                <li>Status transitions: <code>assigned → picked_up → delivered</code></li>
+                <li><code>delivery_time</code> is required when status is <code>delivered</code></li>
+                <li>
+                    <code>is_late</code> is computed automatically:
+                    <ul>
+                        <li>Late if <code>delivery_duration_min &gt; 45</code></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <hr>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <h3>Identifiers</h3>
+            {{ form.order_id.label_tag }}<br>
+            {{ form.order_id }}<br>
+            {{ form.order_id.errors }}
+
+            <h3>Restaurant</h3>
+            {{ form.restaurant_name.label_tag }}<br>
+            {{ form.restaurant_name }}<br>
+            {{ form.restaurant_name.errors }}
+
+            <h3>Location</h3>
+            {{ form.city.label_tag }}<br>{{ form.city }}<br>
+            {{ form.city.errors }}
+            {{ form.state.label_tag }}<br>{{ form.state }}<br>
+            {{ form.state.errors }}
+
+            <h3>Order</h3>
+            {{ form.order_time.label_tag }}<br>{{ form.order_time }}<br>
+            {{ form.order_time.errors }}
+            {{ form.customer_rating.label_tag }}<br>{{ form.customer_rating }}<br>
+            {{ form.customer_rating.errors }}
+
+            <h3>Delivery</h3>
+            {{ form.delivery_time.label_tag }}<br>{{ form.delivery_time }}<br>
+            {{ form.delivery_time.errors }}
+            {{ form.delivery_duration_min.label_tag }}<br>{{ form.delivery_duration_min }}<br>
+            {{ form.delivery_duration_min.errors }}
+
+            <h3>Cancellation</h3>
+            <div class="checkbox-row">
+            {{ form.is_cancelled }} 
+            {{ form.is_cancelled.label_tag }}
+            </div>
+            {{ form.is_cancelled.errors }}
+            {{ form.cancel_reason.label_tag }}<br>{{ form.cancel_reason }}<br>
+            {{ form.cancel_reason.errors }}
+
+            <br>
+            <button type="submit">Create Order</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
