@@ -1,4 +1,4 @@
-# CM3035 - Advanced Web Development Midterm (RESTful Web Application )
+# CM3035 - Advanced Web Development(RESTful Web Application )
 
 ### How to run the application 
 1. Unzip the submitted archive
@@ -128,7 +128,7 @@ Notes
 --- 
 - Application uses SQLite3 as required 
 - Project was developed using latest stable Python version available (3.14.0), with latest compatible version of Django (6.0) and Django REST Framework
-- This submission includes a pre-populated db.sqlite3 file containing:
+- This includes a pre-populated db.sqlite3 file containing:
   - all dataset records
   - a pre-created Django admin user
 
