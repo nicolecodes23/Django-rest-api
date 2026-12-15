@@ -113,12 +113,8 @@ Cancelled orders are still valuable for analytics and auditing.
 - Blocks cancellation if the delivery is already completed
   (returns HTTP 409 Conflict)
 
-// ### Deployment
-This application has also been deployed separately for demonstration purposes. 
-
-Deployment URL: https://cm3035-awd-midterm.onrender.com 
-
-The deployed version uses a production WSGI server and cloud hosting,
+### Deployment
+The deployed version (suspended service) uses a production WSGI server and cloud hosting,
 while the submitted ZIP is intended to be run locally using
 `python manage.py runserver` as described above.
 
